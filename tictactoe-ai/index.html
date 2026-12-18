@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI三目並べ - Minimax Tic-Tac-Toe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>AI三目並べ</h1>
+  <p class="sub">ミニマックス法 + αβ枝刈りで戦う AI と対戦</p>
+
+  <div class="controls">
+    <label>難易度
+      <select id="level">
+        <option value="easy">かんたん（ランダム）</option>
+        <option value="normal" selected>ふつう（ミス混じり）</option>
+        <option value="hard">むずかしい（完全読み）</option>
+      </select>
+    </label>
+    <label>先手
+      <select id="first">
+        <option value="player" selected>あなた（○）</option>
+        <option value="ai">AI（×）</option>
+      </select>
+    </label>
+    <button id="reset">新しいゲーム</button>
+  </div>
+
+  <div id="status" aria-live="polite"></div>
+  <div id="board" role="grid" aria-label="三目並べの盤面"></div>
+
+  <section class="stats">
+    <h2>戦績</h2>
+    <div class="row">
+      <div><span id="win">0</span><small>勝ち</small></div>
+      <div><span id="draw">0</span><small>引き分け</small></div>
+      <div><span id="lose">0</span><small>負け</small></div>
+    </div>
+    <p id="ai-info">AIの探索: -</p>
+    <button id="clear" class="ghost">戦績をリセット</button>
+  </section>
+
+  <details>
+    <summary>AIのしくみ</summary>
+    <p>盤面の全ての展開を先読みし、自分に有利な手を選ぶ「ミニマックス法」を使っています。
+    不要な枝を切り落とす「αβ枝刈り」で探索量を減らし、探索したノード数を表示しています。
+    「ふつう」では一定確率でランダムな手を指し、人間らしいミスを再現しています。</p>
+  </details>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
